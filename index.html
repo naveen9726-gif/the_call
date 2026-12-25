@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#20070e" />
+  <meta name="description" content="The Call — A personalized interactive anniversary surprise experience." />
+  <title>The Call</title>
+
+  <!-- Google Fonts: Playfair Display, Poppins, Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Desktop ambient backdrop (subtle wine glow surrounding the phone frame) -->
+  <div class="desktop-backdrop" aria-hidden="true">
+    <div class="backdrop-orb orb-a"></div>
+    <div class="backdrop-orb orb-b"></div>
+    <div class="backdrop-orb orb-c"></div>
+    <p class="desktop-caption">THE CALL &middot; BEST EXPERIENCED IN PORTRAIT</p>
+  </div>
+
+  <!-- Centered smartphone frame on desktop / edge-to-edge full screen on mobile -->
+  <main class="phone-shell" id="phoneShell" data-scene="1" aria-label="The Call Anniversary Experience">
+    <!-- Purely decorative desktop phone bezel notch (hidden on mobile screens) -->
+    <div class="desktop-notch" aria-hidden="true"></div>
+
+    <div class="app-viewport" id="appViewport">
+      <!-- Subtle film-grain overlay for cinematic depth -->
+      <div class="grain-overlay" aria-hidden="true"></div>
+
+      <!-- Ambient particle / celebration canvas -->
+      <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+      <!-- Subtle floating audio toggle (appears after Scene 1 interaction) -->
+      <button
+        type="button"
+        id="audioToggle"
+        class="audio-toggle is-hidden"
+        aria-label="Toggle background music"
+        aria-pressed="false"
+        title="Toggle sound"
+      >
+        <span class="audio-bars" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+      </button>
+
+      <!-- Subtle confirmation toast -->
+      <div id="statusToast" class="status-toast" role="status" aria-live="polite"></div>
+
+      <!-- Optional customer background audio element -->
+      <audio id="bgAudio" preload="none" loop playsinline></audio>
+
+      <!-- ================================================================
+           SCENE 1: THE INCOMING CALL
+           ================================================================ -->
+      <section class="scene scene-call is-active" id="scene1" aria-label="Incoming call">
+        <div class="call-ambient" aria-hidden="true">
+          <div class="call-glow-top"></div>
+          <div class="call-glow-bottom"></div>
+        </div>
+
+        <div class="scene-inner call-layout">
+          <!-- Top call metadata -->
+          <header class="call-top">
+            <span class="call-badge">
+              <span class="badge-dot" aria-hidden="true"></span>
+              <span id="callSubtitle">Anniversary Surprise</span>
+            </span>
+            <p class="call-date" id="callDate">25 December</p>
+          </header>
+
+          <!-- Centerpiece caller portrait with concentric ringing waves -->
+          <div class="call-center">
+            <div class="avatar-ring-stage is-ringing" id="ringStage">
+              <span class="ring-wave wave-1" aria-hidden="true"></span>
+              <span class="ring-wave wave-2" aria-hidden="true"></span>
+              <span class="ring-wave wave-3" aria-hidden="true"></span>
+              <div class="avatar-frame">
+                <img
+                  id="callerAvatar"
+                  src="assets/fallback-avatar.svg"
+                  alt="Caller portrait"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <div class="caller-identity">
+              <h1 class="caller-name" id="callerName">Mia <span class="soft-heart" aria-hidden="true">&hearts;</span></h1>
+              <p class="call-status" id="callStatus">Incoming call&hellip;</p>
+            </div>
+          </div>
+
+          <!-- Bottom call actions -->
+          <div class="call-actions" id="callActions">
+            <div class="call-btn-wrap">
+              <button type="button" class="call-btn btn-decline" id="declineBtn" aria-label="Decline call">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 010-1.41C3.34 8.77 7.46 7 12 7s8.66 1.77 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 00-2.67-1.85.996.996 0 01-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/>
+                </svg>
+              </button>
+              <span class="call-btn-label">Decline</span>
+            </div>
+
+            <div class="call-btn-wrap">
+              <button type="button" class="call-btn btn-accept" id="acceptBtn" aria-label="Accept call">
+                <span class="accept-pulse" aria-hidden="true"></span>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                </svg>
+              </button>
+              <span class="call-btn-label">Accept</span>
+            </div>
+          </div>
+
+          <!-- Playful decline sheet (never blocks user permanently) -->
+          <div class="decline-sheet" id="declineSheet" aria-hidden="true" role="dialog" aria-labelledby="declineTitle">
+            <div class="decline-card">
+              <p class="decline-eyebrow">Missed call</p>
+              <h2 class="decline-message" id="declineTitle">Wait&hellip; you&rsquo;re really going to ignore me today? &#x1F97A;</h2>
+              <button type="button" class="pill-btn pill-primary" id="recallBtn">
+                Receive the call again
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SCENE 2: THE CONNECTION
+           ================================================================ -->
+      <section class="scene scene-connect" id="scene2" aria-label="Connected call">
+        <div class="scene-inner connect-layout">
+          <header class="connected-bar">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="connected-caller" id="connectedCaller">Mia</span>
+            <span class="connected-sep" aria-hidden="true">&middot;</span>
+            <span class="call-timer" id="callTimer">00:01</span>
+          </header>
+
+          <div class="connect-center">
+            <p class="connect-line-1" id="connectLine1">Hey Alex&hellip;</p>
+            <h2 class="connect-line-2" id="connectLine2">Do you remember how our story started?</h2>
+
+            <!-- Audio wave visualizer -->
+            <div class="audio-wave" id="audioWave" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span>
+            </div>
+            <p class="wave-caption" id="waveCaption">On the line with you</p>
+          </div>
+
+          <footer class="connect-footer">
+            <button type="button" class="pill-btn pill-primary btn-glow" id="startMemoriesBtn">
+              <span>Let&rsquo;s go back in time</span>
+              <span class="btn-heart" aria-hidden="true">&hearts;</span>
+            </button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SCENE 3: OUR MEMORIES
+           ================================================================ -->
+      <section class="scene scene-memories" id="scene3" aria-label="Our memories gallery">
+        <div class="scene-inner memories-layout">
+          <!-- Story-style minimal progress bar + counter -->
+          <header class="memories-top">
+            <div class="story-progress" id="storyProgress" role="tablist" aria-label="Memory progress"></div>
+            <div class="memories-meta">
+              <span class="memory-eyebrow">Our Memories</span>
+              <span class="memory-counter" id="memoryCounter">01 / 06</span>
+            </div>
+          </header>
+
+          <!-- Main visual showcase stage -->
+          <div class="memory-stage" id="memoryStage">
+            <div class="memory-card-slot" id="memoryCardSlot"></div>
+            <!-- Subtle invisible tap areas for effortless one-hand browsing -->
+            <button type="button" class="tap-zone tap-prev" id="tapPrev" aria-label="Previous memory"></button>
+            <button type="button" class="tap-zone tap-next" id="tapNext" aria-label="Next memory"></button>
+          </div>
+
+          <!-- Caption + bottom controls -->
+          <footer class="memories-footer">
+            <p class="memory-caption" id="memoryCaption"></p>
+            <div class="memories-nav">
+              <button type="button" class="icon-circle-btn" id="prevMemoryBtn" aria-label="Previous memory">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+              <button type="button" class="pill-btn pill-primary memories-next-btn" id="nextMemoryBtn">
+                <span id="nextMemoryLabel">Next Memory</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SCENE 4: OUR JOURNEY TOGETHER
+           ================================================================ -->
+      <section class="scene scene-journey" id="scene4" aria-label="Our journey together">
+        <div class="journey-orbit" aria-hidden="true"></div>
+        <div class="scene-inner journey-layout">
+          <header class="journey-header">
+            <p class="section-eyebrow" id="journeySince">Since 25 December 2023</p>
+            <h2 class="section-title">Our journey together <span class="soft-heart" aria-hidden="true">&hearts;</span></h2>
+          </header>
+
+          <div class="journey-center">
+            <div class="total-days-wrap">
+              <span class="total-days-num" id="totalDaysNum">0</span>
+              <span class="total-days-label">days and counting&hellip;</span>
+            </div>
+
+            <div class="duration-grid" aria-label="Relationship duration breakdown">
+              <div class="duration-card">
+                <span class="duration-value" id="yearsVal">0</span>
+                <span class="duration-unit" id="yearsLabel">Years</span>
+              </div>
+              <div class="duration-card">
+                <span class="duration-value" id="monthsVal">0</span>
+                <span class="duration-unit" id="monthsLabel">Months</span>
+              </div>
+              <div class="duration-card">
+                <span class="duration-value" id="daysVal">0</span>
+                <span class="duration-unit" id="daysLabel">Days</span>
+              </div>
+            </div>
+
+            <!-- Subtle vertical milestone timeline -->
+            <div class="mini-timeline" id="miniTimeline" aria-label="Relationship milestones"></div>
+          </div>
+
+          <footer class="journey-footer">
+            <button type="button" class="pill-btn pill-primary btn-glow" id="toLetterBtn">
+              <span>There&rsquo;s something I want to tell you&hellip;</span>
+            </button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SCENE 5: THE FINAL LETTER (warm cream / blush contrast)
+           ================================================================ -->
+      <section class="scene scene-letter" id="scene5" aria-label="A personal letter">
+        <div class="scene-inner letter-layout">
+          <header class="letter-header" id="letterHeader">
+            <p class="letter-eyebrow">For you, always</p>
+            <h2 class="letter-heading">There&rsquo;s something I wanted to tell you&hellip;</h2>
+          </header>
+
+          <!-- Envelope View -->
+          <div class="envelope-stage" id="envelopeStage">
+            <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your letter">
+              <div class="env-back"></div>
+              <div class="env-letter-peek">
+                <span class="peek-line w-60"></span>
+                <span class="peek-line w-85"></span>
+                <span class="peek-line w-70"></span>
+              </div>
+              <div class="env-front-left"></div>
+              <div class="env-front-right"></div>
+              <div class="env-front-bottom"></div>
+              <div class="env-flap"></div>
+              <div class="wax-seal" aria-hidden="true">
+                <span id="sealInitial">M</span>
+              </div>
+            </div>
+            <button type="button" class="pill-btn pill-burgundy" id="openLetterBtn">
+              <span>Open your letter</span>
+              <span class="btn-heart" aria-hidden="true">&hearts;</span>
+            </button>
+          </div>
+
+          <!-- Expanded Letter Paper View -->
+          <div class="letter-paper-wrap" id="letterPaperWrap" aria-hidden="true">
+            <article class="letter-paper" id="letterPaper">
+              <div class="letter-paper-top">
+                <span class="paper-ornament" aria-hidden="true">&#10022;</span>
+                <span class="paper-date" id="letterDateLabel">25 December</span>
+              </div>
+              <div class="letter-scroll" id="letterScroll">
+                <div class="letter-body" id="letterBody"></div>
+                <button type="button" class="letter-skip-btn is-hidden" id="letterSkipBtn">
+                  Show full letter
+                </button>
+              </div>
+            </article>
+            <footer class="letter-footer">
+              <button type="button" class="pill-btn pill-burgundy is-hidden" id="toSurpriseBtn">
+                <span>One last thing&hellip;</span>
+              </button>
+            </footer>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SCENE 6: THE FINAL SURPRISE
+           ================================================================ -->
+      <section class="scene scene-surprise" id="scene6" aria-label="The final surprise">
+        <div class="surprise-spotlight" aria-hidden="true"></div>
+        <div class="scene-inner surprise-layout">
+          <div class="surprise-content" id="surpriseAsk">
+            <p class="surprise-eyebrow" id="surpriseLead">One last thing&hellip;</p>
+            <h2 class="surprise-question" id="surpriseQuestion">
+              Will you make another beautiful memory with me? <span class="soft-heart" aria-hidden="true">&hearts;</span>
+            </h2>
+            <div class="surprise-cta-wrap" id="surpriseCtaWrap">
+              <button type="button" class="pill-btn pill-primary btn-shimmer" id="yesMemoryBtn">
+                <span>Yes, always</span>
+                <span class="btn-heart" aria-hidden="true">&hearts;</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="surprise-final" id="surpriseFinal" aria-hidden="true">
+            <p class="final-eyebrow">Forever begins again</p>
+            <div class="final-heart-emblem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+            <h2 class="final-heading" id="finalMessage">
+              Here&rsquo;s to our next chapter. Happy Anniversary!
+            </h2>
+            <p class="final-signoff" id="finalSignoff">With love, Mia</p>
+
+            <button type="button" class="pill-btn pill-glass replay-btn" id="replayBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10" />
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+              </svg>
+              <span>Replay our story</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- GSAP for fluid cinematic transitions (graceful fallback built into script.js if offline) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

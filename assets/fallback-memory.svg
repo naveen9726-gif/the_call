@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3c0e1c"/>
+      <stop offset="55%" stop-color="#5e172c"/>
+      <stop offset="100%" stop-color="#220810"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#f3c6cf" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#f3c6cf" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="420" r="360" fill="url(#glow)"/>
+  <circle cx="400" cy="430" r="88" fill="none" stroke="#f3c6cf" stroke-opacity="0.32" stroke-width="1.5"/>
+  <path d="M400 462 C400 462 356 432 356 404 C356 388 369 376 384 376 C392 376 398 380 400 386 C402 380 408 376 416 376 C431 376 444 388 444 404 C444 432 400 462 400 462 Z" fill="#f3c6cf" fill-opacity="0.55"/>
+  <text x="400" y="565" text-anchor="middle" fill="#faf3ec" fill-opacity="0.72" font-family="Georgia, serif" font-size="28" letter-spacing="2">A cherished memory</text>
+</svg>
